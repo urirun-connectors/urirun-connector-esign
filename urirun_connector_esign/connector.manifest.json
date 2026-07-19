@@ -1,0 +1,27 @@
+{
+  "id":"esign",
+  "name":"Electronic Signature Gateway",
+  "status":"available",
+  "category":"Documents",
+  "summary":"Create, monitor, cancel and evidence electronic signature envelopes through a vault-backed provider gateway.",
+  "description":"Provider-neutral URI processes with dry-run mutation gates, idempotency and redacted evidence. Provider credentials are leased from the urirun vault and never accepted in payloads.",
+  "useCases":["Create a signature envelope after a governed contract decision.","Check completion before provisioning worker access.","Seal provider evidence without exposing credentials."],
+  "flowExample":["esign://provider/auth/query/status","esign://provider/envelope/command/create","esign://provider/envelope/query/status","esign://provider/envelope/query/evidence"],
+  "requires":["python>=3.10","HTTPS e-sign provider gateway","urirun credential vault"],
+  "install":{"mode":"urirun-extra","pipSpec":"urirun-connector-esign @ git+https://github.com/urirun-connectors/urirun-connector-esign.git@v0.1.0"},
+  "provenance":"verified",
+  "publisher":{"name":"if-uri","url":"https://ifuri.com","github":"https://github.com/urirun-connectors"},
+  "docsUrl":"https://github.com/urirun-connectors/urirun-connector-esign",
+  "keywords":["electronic-signature","contracts","evidence","vault","idempotency"],
+  "uriSchemes":["esign"],
+  "routes":[
+    "esign://provider/auth/query/status",
+    "esign://provider/envelope/command/create",
+    "esign://provider/envelope/query/status",
+    "esign://provider/envelope/command/cancel",
+    "esign://provider/envelope/query/evidence",
+    "esign://provider/doctor/query/report"
+  ],
+  "examples":[{"title":"Dry-run envelope","uri":"esign://provider/envelope/command/create","payload":{"document_url":"https://documents.example.test/contracts/1.pdf","signer_email":"candidate@example.test","apply":false}}],
+  "adapterKinds":["local-function"]
+}
