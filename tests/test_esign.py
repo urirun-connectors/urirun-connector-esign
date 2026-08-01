@@ -38,6 +38,19 @@ def test_create_requires_both_mutation_gates(monkeypatch):
     assert not result["ok"] and result["error"]=="esign_apply_gate_closed"
 
 
+def test_vault_service_token_resolves_only_a_reference(monkeypatch):
+    monkeypatch.setenv("URIRUN_VAULT_TOKEN", "vault-service-token")
+    monkeypatch.setenv("URIRUN_VAULT_TOKEN_REF", "getv://URIRUN_VAULT_TOKEN")
+    assert core._vault_service_token() == "vault-service-token"
+    monkeypatch.setenv("URIRUN_VAULT_TOKEN_REF", "literal-token")
+    try:
+        core._vault_service_token()
+    except RuntimeError as error:
+        assert str(error) == "esign_vault_token_ref_invalid"
+    else:
+        raise AssertionError("literal token reference must be rejected")
+
+
 def test_live_operations_are_structured_idempotent_and_redacted(monkeypatch):
     calls=[]
     def fake(method,path,**kwargs):

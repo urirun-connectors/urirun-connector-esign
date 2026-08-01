@@ -19,6 +19,22 @@ conn = _urirun_compat.connector(CONNECTOR_ID, scheme="esign", target="provider")
 _SAFE_ID = re.compile(r"^[A-Za-z0-9_.:-]{1,160}$")
 _EMAIL = re.compile(r"^[^@\s]+@[^@\s]+\.[^@\s]+$")
 _SENSITIVE = re.compile(r"password|secret|token|authorization|credential|private.?key", re.I)
+_VAULT_TOKEN_REF = "getv://URIRUN_VAULT_TOKEN"
+
+
+def _vault_service_token() -> str:
+    reference = os.environ.get("URIRUN_VAULT_TOKEN_REF", _VAULT_TOKEN_REF).strip()
+    if not reference.startswith(("getv://", "secret://", "{getv:", "{secret:")):
+        raise RuntimeError("esign_vault_token_ref_invalid")
+    try:
+        return urirun.resolve_secret(
+            reference,
+            secret_allow=os.environ.get("URIRUN_SECRET_ALLOW", _VAULT_TOKEN_REF),
+        )
+    except KeyError:
+        return ""
+    except PermissionError as error:
+        raise RuntimeError("esign_vault_token_ref_denied") from error
 
 
 def _base_url(value: str = "") -> str:
@@ -55,7 +71,7 @@ def _request_json(url: str, *, method: str = "GET", headers: dict[str, str] | No
 
 def _vault_lease(entry_id: str, origin: str, field: str, vault_url: str = "") -> str:
     url = (vault_url or os.environ.get("URIRUN_VAULT_URL", "")).rstrip("/")
-    service_token = os.environ.get("URIRUN_VAULT_TOKEN", "")
+    service_token = _vault_service_token()
     if not url or not service_token:
         raise RuntimeError("esign_vault_not_configured")
     status, data = _request_json(
