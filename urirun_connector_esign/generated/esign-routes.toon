@@ -1,0 +1,8 @@
+# wellmanifest.registry/toon@1 projection=ESIGN_ROUTES_V1 schema=wellmanifest.registry/connectors/v1
+entries[6]{id,uri,source_kind,effects}:
+  esign://provider/auth/query/status,esign://provider/auth/query/status,connector,read
+  esign://provider/doctor/query/report,esign://provider/doctor/query/report,connector,read
+  esign://provider/envelope/command/cancel,esign://provider/envelope/command/cancel,connector,write
+  esign://provider/envelope/command/create,esign://provider/envelope/command/create,connector,write
+  esign://provider/envelope/query/evidence,esign://provider/envelope/query/evidence,connector,read
+  esign://provider/envelope/query/status,esign://provider/envelope/query/status,connector,read
