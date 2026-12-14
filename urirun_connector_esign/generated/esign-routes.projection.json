@@ -1,0 +1,86 @@
+{
+  "authority": "catalog_only_no_execution_grant",
+  "entries": [
+    {
+      "content_sha256": "sha256:9cea8b739579ff072cb4fb603ae111a99085e4687e71e3245b0172f4a18db1fd",
+      "effects": [
+        "read"
+      ],
+      "id": "esign://provider/auth/query/status",
+      "scheme": "esign",
+      "source_id": "ESIGN_ROUTES",
+      "source_kind": "connector",
+      "source_path": "urirun_connector_esign/connector.manifest.json",
+      "uri": "esign://provider/auth/query/status"
+    },
+    {
+      "content_sha256": "sha256:9cea8b739579ff072cb4fb603ae111a99085e4687e71e3245b0172f4a18db1fd",
+      "effects": [
+        "read"
+      ],
+      "id": "esign://provider/doctor/query/report",
+      "scheme": "esign",
+      "source_id": "ESIGN_ROUTES",
+      "source_kind": "connector",
+      "source_path": "urirun_connector_esign/connector.manifest.json",
+      "uri": "esign://provider/doctor/query/report"
+    },
+    {
+      "content_sha256": "sha256:9cea8b739579ff072cb4fb603ae111a99085e4687e71e3245b0172f4a18db1fd",
+      "effects": [
+        "write"
+      ],
+      "id": "esign://provider/envelope/command/cancel",
+      "scheme": "esign",
+      "source_id": "ESIGN_ROUTES",
+      "source_kind": "connector",
+      "source_path": "urirun_connector_esign/connector.manifest.json",
+      "uri": "esign://provider/envelope/command/cancel"
+    },
+    {
+      "content_sha256": "sha256:9cea8b739579ff072cb4fb603ae111a99085e4687e71e3245b0172f4a18db1fd",
+      "effects": [
+        "write"
+      ],
+      "id": "esign://provider/envelope/command/create",
+      "scheme": "esign",
+      "source_id": "ESIGN_ROUTES",
+      "source_kind": "connector",
+      "source_path": "urirun_connector_esign/connector.manifest.json",
+      "uri": "esign://provider/envelope/command/create"
+    },
+    {
+      "content_sha256": "sha256:9cea8b739579ff072cb4fb603ae111a99085e4687e71e3245b0172f4a18db1fd",
+      "effects": [
+        "read"
+      ],
+      "id": "esign://provider/envelope/query/evidence",
+      "scheme": "esign",
+      "source_id": "ESIGN_ROUTES",
+      "source_kind": "connector",
+      "source_path": "urirun_connector_esign/connector.manifest.json",
+      "uri": "esign://provider/envelope/query/evidence"
+    },
+    {
+      "content_sha256": "sha256:9cea8b739579ff072cb4fb603ae111a99085e4687e71e3245b0172f4a18db1fd",
+      "effects": [
+        "read"
+      ],
+      "id": "esign://provider/envelope/query/status",
+      "scheme": "esign",
+      "source_id": "ESIGN_ROUTES",
+      "source_kind": "connector",
+      "source_path": "urirun_connector_esign/connector.manifest.json",
+      "uri": "esign://provider/envelope/query/status"
+    }
+  ],
+  "entry_count": 6,
+  "generated_by": "wellmanifest-registry/0.1.0",
+  "grants_execution_authority": false,
+  "projection_id": "ESIGN_ROUTES_V1",
+  "schema": "wellmanifest.registry/projection/v1",
+  "source_dsl": "urirun_connector_esign/connector.registry.policy",
+  "spec_sha256": "sha256:3154b2ac96c1298054bc09faf71692e634b1c531b5fc1a7cbc546ec394311c20",
+  "target_schema": "wellmanifest.registry/connectors/v1",
+  "ttl": null
+}
